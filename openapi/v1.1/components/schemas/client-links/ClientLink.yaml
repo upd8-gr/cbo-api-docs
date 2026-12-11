@@ -1,0 +1,24 @@
+# A link on the client's "Links" tab, as LinkResource emits it.
+type: object
+properties:
+  id: { type: integer, example: 12 }
+  name: { type: string, example: Κατάλογος B2B }
+  type:
+    type: integer
+    enum: [1, 2, 3, 4]
+    description: 1 https, 2 file path, 3 http, 4 local file.
+    example: 1
+  href:
+    type: string
+    description: The link as stored, with or without a scheme.
+    example: shop.example.gr/catalogue
+  url:
+    type: string
+    description: >
+      The link ready to open: `href` as is when it already starts with `http://`,
+      `https://` or `file:///`, otherwise `href` prefixed by the scheme of `type`
+      (`localexplorer:` for type 4).
+    example: https://shop.example.gr/catalogue
+  created: { type: string, nullable: true, example: "2026-12-11 10:15:00" }
+  modified: { type: string, nullable: true, example: "2026-12-11 10:15:00" }
+required: [id, name, type, href, url]

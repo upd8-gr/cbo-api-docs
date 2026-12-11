@@ -1,0 +1,12 @@
+# POST /clients/{id}/links — adds a link to the client.
+type: object
+additionalProperties: false
+properties:
+  name: { type: string, maxLength: 255, example: Κατάλογος B2B }
+  type:
+    type: integer
+    enum: [1, 2, 3, 4]
+    default: 1
+    description: 1 https, 2 file path, 3 http, 4 local file. Omitted or null means 1.
+  href: { type: string, maxLength: 2048, example: shop.example.gr/catalogue }
+required: [name, href]

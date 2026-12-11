@@ -142,6 +142,10 @@ paths:
     $ref: ./paths/clients/index.yaml
   /clients/{id}:
     $ref: ./paths/clients/show.yaml
+  /clients/{id}/links:
+    $ref: ./paths/clients/links/index.yaml
+  /clients/{id}/links/{link_id}:
+    $ref: ./paths/clients/links/show.yaml
   /suppliers:
     $ref: ./paths/suppliers/index.yaml
   /suppliers/{id}:
