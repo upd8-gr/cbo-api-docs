@@ -1,0 +1,74 @@
+get:
+  tags: [Clients]
+  summary: Client links (list)
+  description: |
+    Lists the links of a client (its "Links" tab), oldest first.
+
+    A client of another company is **404**. Response is wrapped as `{ success, data, meta }`.
+  security:
+    - BearerAuth: []
+  parameters:
+    - $ref: ../../../../_shared/components/parameters/IdPath.yaml
+    - name: page_size
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+    - $ref: ../../../../_shared/components/parameters/Page.yaml
+  responses:
+    "200":
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/client-links/ClientLinkIndexResponse.yaml
+    "401": { $ref: ../../../../_shared/components/responses/Unauthorized.yaml }
+    "403": { $ref: ../../../../_shared/components/responses/Forbidden.yaml }
+    "404": { $ref: ../../../../_shared/components/responses/NotFound.yaml }
+    "422":
+      description: Unknown query parameter
+      content:
+        application/json:
+          schema:
+            $ref: ../../../../_shared/components/schemas/errors/ValidationError.yaml
+
+post:
+  tags: [Clients]
+  summary: Client link (create)
+  description: |
+    Adds a link to a client, e.g. right after `POST /clients`.
+
+    A client of another company is **404**. Response is wrapped as `{ success, data }`.
+  security:
+    - BearerAuth: []
+  parameters:
+    - $ref: ../../../../_shared/components/parameters/IdPath.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../../components/schemas/client-links/ClientLinkStore.yaml
+        example:
+          name: Κατάλογος B2B
+          href: shop.example.gr/catalogue
+  responses:
+    "201":
+      description: Created
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/client-links/ClientLinkSingleResponse.yaml
+          example:
+            success: true
+            data:
+              id: 12
+              name: Κατάλογος B2B
+              type: 1
+              href: shop.example.gr/catalogue
+              url: https://shop.example.gr/catalogue
+              created: "2026-12-11 10:15:00"
+              modified: "2026-12-11 10:15:00"
+    "401": { $ref: ../../../../_shared/components/responses/Unauthorized.yaml }
+    "403": { $ref: ../../../../_shared/components/responses/Forbidden.yaml }
+    "404": { $ref: ../../../../_shared/components/responses/NotFound.yaml }
+    "422": { $ref: ../../../../_shared/components/responses/UnprocessableEntity.yaml }

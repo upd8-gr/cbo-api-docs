@@ -1,0 +1,26 @@
+delete:
+  tags: [Clients]
+  summary: Client link (delete)
+  description: |
+    Deletes one link of a client. A link that belongs to another client, or a client of
+    another company, is **404** and nothing is deleted.
+  security:
+    - BearerAuth: []
+  parameters:
+    - $ref: ../../../../_shared/components/parameters/IdPath.yaml
+    - name: link_id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+      example: 12
+  responses:
+    "200":
+      description: Deleted
+      content:
+        application/json:
+          schema:
+            $ref: ../../../components/schemas/common/SuccessMessageResponse.yaml
+          example: { success: true, message: Link deleted. }
+    "401": { $ref: ../../../../_shared/components/responses/Unauthorized.yaml }
+    "403": { $ref: ../../../../_shared/components/responses/Forbidden.yaml }
+    "404": { $ref: ../../../../_shared/components/responses/NotFound.yaml }
